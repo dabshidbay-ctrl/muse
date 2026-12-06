@@ -10,6 +10,7 @@ import { SPACE, useResponsive } from "@/lib/responsive";
 import { useProfile } from "@/lib/useProfile";
 import { EmptyState, IconButton, SectionHeader, Touchable } from "@/components/ui";
 import { Filters, NoFilterMatches, countActiveFilters } from "@/components/Filters";
+import AndroidInstallButton from "@/components/AndroidInstallButton";
 import { PropertyCard, PropertyCardSkeleton, PropertyRow } from "@/components/PropertyCard";
 import icons from "@/constants/icons";
 
@@ -138,6 +139,11 @@ export default function Index() {
               </View>
               ) : null}
             </View>
+
+            {/* Android phones only: shows "Install the app" on the website
+                and downloads the APK in one tap. Hidden on iPhone, desktop
+                and inside the native app itself. */}
+            <AndroidInstallButton />
 
             <Touchable
               onPress={() => router.push("/explore")}
